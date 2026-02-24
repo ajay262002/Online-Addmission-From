@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Admission Form</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+.box{
+    width: 700px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #ccc;
+}
+
+h2{
+    text-align: center;
+}
+
+input, select{
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+}
+
+.hidden{
+    display: none;
+}
+</style>
+
+<script>
+function showCourseFields() {
+    var level = document.getElementById("level").value;
+
+    if(level == "UG"){
+        document.getElementById("ugFields").style.display = "block";
+        document.getElementById("pgFields").style.display = "none";
+    }
+    else if(level == "PG"){
+        document.getElementById("ugFields").style.display = "none";
+        document.getElementById("pgFields").style.display = "block";
+    }
+    else{
+        document.getElementById("ugFields").style.display = "none";
+        document.getElementById("pgFields").style.display = "none";
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>College Course Selection</h2>
+
+<form action="final.html">
+
+<!-- Stream Selection -->
+Select Stream
+<select required>
+<option value="">Select Stream</option>
+<option>Science</option>
+<option>Commerce</option>
+<option>Arts</option>
+<option>Management</option>
+<option>IT / Computer</option>
+</select>
+
+<!-- Level Selection -->
+Select Course Level
+<select id="level" onchange="showCourseFields()" required>
+<option value="">Select Level</option>
+<option value="UG">Undergraduate (UG)</option>
+<option value="PG">Postgraduate (PG)</option>
+</select>
+
+<!-- UG Fields -->
+<div id="ugFields" class="hidden">
+
+<h3>UG Course Details</h3>
+
+Select UG Course
+<select>
+<option>BSc</option>
+<option>BCom</option>
+<option>BA</option>
+<option>BCA</option>
+<option>BBA</option>
+</select>
+
+Preferred College
+<input type="text" placeholder="Enter College Name">
+
+12th Percentage
+<input type="text" placeholder="Enter 12th Percentage">
+
+</div>
+
+<!-- PG Fields -->
+<div id="pgFields" class="hidden">
+
+<h3>PG Course Details</h3>
+
+Select PG Course
+<select>
+<option>MSc</option>
+<option>MCom</option>
+<option>MA</option>
+<option>MCA</option>
+<option>MBA</option>
+</select>
+
+Preferred College
+<input type="text" placeholder="Enter College Name">
+
+Graduation Percentage
+<input type="text" placeholder="Enter Graduation Percentage">
+
+Graduation University
+<input type="text" placeholder="Enter Graduation University">
+
+</div>
+<button type="submit">Submit Admission Form</button>
+</form>
+
+</div>
+</body>
+</html>

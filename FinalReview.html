@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Final Review</title>
+
+<style>
+body{
+    margin: auto;
+    padding: Auto;
+
+    
+    background-image: url("imge.jpg/Delhi.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial;
+    background: linear-gradient(to right,#4e73df,#1cc88a);
+}
+
+.box{
+    width: 700px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.data{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px 5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.edit{
+    background:#f6c23e;
+}
+
+.submit{
+    background:#1cc88a;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Final Admission Review</h2>
+
+<div class="data"><b>Stream:</b> <span id="rStream"></span></div>
+<div class="data"><b>Level:</b> <span id="rLevel"></span></div>
+<div class="data"><b>Course:</b> <span id="rCourse"></span></div>
+<div class="data"><b>Preferred College:</b> <span id="rCollege"></span></div>
+
+<br>
+
+<button class="edit" onclick="editForm()">Edit</button>
+<button class="submit" onclick="finalSubmit()">Final Submit</button>
+
+</div>
+
+<script>
+
+document.getElementById("rStream").innerText = localStorage.getItem("stream");
+document.getElementById("rLevel").innerText = localStorage.getItem("level");
+document.getElementById("rCourse").innerText = localStorage.getItem("course");
+document.getElementById("rCollege").innerText = localStorage.getItem("college");
+
+function editForm(){
+    window.location.href="ChooseCollege.html";
+}
+
+function finalSubmit(){
+    alert(" Admission Form Submitted Successfully!");
+    localStorage.clear();
+    window.location.href="RegPage.html";
+}
+</script>
+
+</body>
+</html>

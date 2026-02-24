@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<style>
+body {
+    
+    margin: auto;
+    padding: Auto;
+
+    
+    background-image: url("imge.jpg/Logo.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial, sans-serif;
+}
+
+.login {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    text-align: center;
+    background: rgba(139, 66, 66, 0.85);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(22, 13, 13, 0.3);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 8px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #967575;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+<div class="login">
+    <div class="login-box">
+        <h2>Login</h2>
+        <form>
+            Username:
+            <input type="text" required>
+
+            Password:
+            <input type="password" required>
+
+            <button type="submit">Submit</button>
+        </form>
+        <span>
+    Don't have an account?
+    <a href="RegPage.html">Register</a>
+</span>
+        
+    </div>
+</div>
+</body>
+</html>

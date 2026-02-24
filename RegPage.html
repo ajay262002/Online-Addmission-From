@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration With Auto OTP</title>
+
+<style>
+body{
+
+    margin: auto;
+    padding: Auto;
+
+    
+    background-image: url("imge.jpg/Delhi.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial;
+    background: linear-gradient(to right,#4e73df,#1cc88a);
+}
+
+.box{
+    width:400px;
+    margin:80px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+}
+
+h2{
+    text-align:center;
+}
+
+input,button{
+    width:100%;
+    padding:8px;
+    margin-top:8px;
+}
+
+button{
+    background:#4e73df;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.link{
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Student Registration</h2>
+
+<form onsubmit="return verifyAll()">
+
+Email
+<input type="email" id="email" required>
+
+<button type="button" onclick="generateEmailOTP()">Generate Email OTP</button>
+
+Email OTP
+<input type="text" id="emailOtp" required>
+
+
+Mobile Number
+<input type="text" id="mobile" value="9876543210" required>
+
+<button type="button" onclick="generateMobileOTP()">Generate Mobile OTP</button>
+
+Mobile OTP
+<input type="text" id="mobileOtp" required>
+
+<input type="submit" value="Register">
+
+</form>
+
+<div class="link">
+Already have account? <a href="Login.html">Login Here</a>
+</div>
+
+</div>
+
+<script>
+
+let emailGeneratedOTP;
+let mobileGeneratedOTP;
+
+function generateEmailOTP(){
+    emailGeneratedOTP = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById("emailOtp").value = emailGeneratedOTP;
+    alert("Email OTP Generated Successfully");
+}
+
+function generateMobileOTP(){
+    mobileGeneratedOTP = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById("mobileOtp").value = mobileGeneratedOTP;
+    alert("Mobile OTP Generated Successfully");
+}
+
+function verifyAll(){
+
+if(document.getElementById("emailOtp").value != emailGeneratedOTP){
+    alert("Email OTP Incorrect");
+    return false;
+}
+
+if(document.getElementById("mobileOtp").value != mobileGeneratedOTP){
+    alert("Mobile OTP Incorrect");
+    return false;
+}
+
+alert("Registration Successful ✅");
+window.location.href="PersonalDetail.html";
+return false;
+
+}
+
+</script>
+</body>
+</html>
